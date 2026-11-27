@@ -9,7 +9,7 @@ declare(strict_types=1);
 function validate_required(string $v): bool
 {
     // TODO: return true when $v is not empty after trimming
-    return false;
+    return trim($v) !=='';
 }
 
 function validate_email(string $v): bool
