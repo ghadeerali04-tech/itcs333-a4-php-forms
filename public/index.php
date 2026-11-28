@@ -85,10 +85,28 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 <body>
   <h1>Contact Us</h1>
   <!-- TODO: render the form, inline errors, and repopulated values -->
-  <form method="post" action="index.php">
-    <label>Name <input type="text" name="name"></label><br>
-    <label>Email <input type="email" name="email"></label><br>
-    <label>Message <textarea name="message"></textarea></label><br>
+  <form method="post" action="index.php" novalidate>
+    <label>Name 
+      <input type="text" name="name" value="<?= escape_html($values['name']) ?>">
+    </label>
+      <?php if ($errors['name'] !== ''): ?>
+      <div><?= escape_html($errors['name']) ?></div>
+      <?php endif; ?>
+    <br>
+    <label>Email 
+      <input type="email" name="email" value="<?= escape_html($values['email']) ?>">
+    </label>
+    <?php if ($errors['email'] !== ''): ?>
+    <div><?= escape_html($errors['email']) ?></div>
+    <?php endif; ?>
+    <br>
+    <label>Message 
+      <textarea name="message"> <?= escape_html($values['message']) ?> </textarea>
+    </label>
+    <?php if ($errors['message'] !== ''): ?>
+    <div><?= escape_html($errors['message']) ?></div>
+    <?php endif; ?>
+    <br>
     <button type="submit">Send</button>
   </form>
 </body>
